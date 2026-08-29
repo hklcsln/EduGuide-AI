@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduGuide AI</title>
+
+    <link
+        rel="stylesheet"
+        href="/frontend/style.css"
+    >
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <img
+                    src="/frontend/images/ataturk.jpg"
+                    alt="Atatürk"
+                    class="header-ataturk"
+                />
+                <h1>EduGuide AI</h1>
+                <p>Akıllı Öğretmen Asistanı</p>
+            </div>
+
+            <nav class="menu">
+
+                <button
+                    class="menu-item active"
+                    data-page="home"
+                >
+                    Ana Sayfa
+                </button>
+
+                <button
+                    class="menu-item"
+                    data-page="curriculum"
+                >
+                    Müfredat Asistanı
+                </button>
+
+                <button
+                    class="menu-item"
+                    data-page="question"
+                >
+                    Soru Oluştur
+                </button>
+
+                <button
+                    class="menu-item"
+                    data-page="true-false"
+                >
+                    Doğru / Yanlış
+                </button>
+
+                <button
+                    class="menu-item"
+                    data-page="lesson-plan"
+                >
+                    Ders Planı
+                </button>
+
+                <button
+                    class="menu-item"
+                    data-page="adapted-plan"
+                >
+                    Uyarlanmış Plan
+                </button>
+
+            </nav>
+
+        </aside>
+
+
+        <main class="main-content">
+
+            <section
+    id="home"
+    class="page active-page"
+>
+
+    <div class="page-header">
+        <h2>EduGuide AI</h2>
+
+        <p>
+            Müfredat destekli yapay zekâ araçlarınızı
+            tek ekrandan yönetin.
+        </p>
+    </div>
+
+
+    <div class="dashboard-status">
+
+        <div class="status-card">
+
+            <div class="status-icon">
+                AI
+            </div>
+
+            <div>
+                <span class="status-label">
+                    Sistem
+                </span>
+
+                <h3 id="system-status">
+                    Kontrol ediliyor...
+                </h3>
+            </div>
+
+        </div>
+
+
+        <div class="status-card">
+
+            <div class="status-icon">
+                PDF
+            </div>
+
+            <div>
+                <span class="status-label">
+                    Müfredat
+                </span>
+
+                <h3 id="curriculum-status">
+                    Kontrol ediliyor...
+                </h3>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <h3 class="dashboard-title">
+        Araçlar
+    </h3>
+
+
+    <div class="feature-grid">
+
+        <div
+            class="feature-card clickable-card"
+            data-target="curriculum"
+        >
+            <span class="feature-tag">
+                RAG
+            </span>
+
+            <h3>Müfredat Asistanı</h3>
+
+            <p>
+                PDF öğretim programınızı yükleyin
+                ve müfredat hakkında sorular sorun.
+            </p>
+
+            <span class="card-action">
+                Asistanı Aç →
+            </span>
+        </div>
+
+
+        <div
+            class="feature-card clickable-card"
+            data-target="question"
+        >
+            <span class="feature-tag">
+                AI
+            </span>
+
+            <h3>Çoktan Seçmeli Soru</h3>
+
+            <p>
+                Müfredat kazanımlarına dayalı
+                değerlendirme soruları oluşturun.
+            </p>
+
+            <span class="card-action">
+                Soru Oluştur →
+            </span>
+        </div>
+
+
+        <div
+            class="feature-card clickable-card"
+            data-target="true-false"
+        >
+            <span class="feature-tag">
+                AI
+            </span>
+
+            <h3>Doğru / Yanlış</h3>
+
+            <p>
+                Kazanımlara uygun doğru ve yanlış
+                ifadeleri otomatik hazırlayın.
+            </p>
+
+            <span class="card-action">
+                Soru Oluştur →
+            </span>
+        </div>
+
+
+        <div
+            class="feature-card clickable-card"
+            data-target="lesson-plan"
+        >
+            <span class="feature-tag">
+                PLAN
+            </span>
+
+            <h3>Ders Planı</h3>
+
+            <p>
+                Kazanımlara göre haftalık
+                öğretim planları hazırlayın.
+            </p>
+
+            <span class="card-action">
+                Plan Hazırla →
+            </span>
+        </div>
+
+
+        <div
+            class="feature-card clickable-card"
+            data-target="adapted-plan"
+        >
+            <span class="feature-tag">
+                DESTEK
+            </span>
+
+            <h3>Uyarlanmış Plan</h3>
+
+            <p>
+                Öğretmenin gözlemlediği eğitimsel
+                destek ihtiyacına göre planı uyarlayın.
+            </p>
+
+            <span class="card-action">
+                Planı Uyarla →
+            </span>
+        </div>
+
+
+        <div class="feature-card">
+
+            <span class="feature-tag">
+                DIŞA AKTAR
+            </span>
+
+            <h3>Word · PDF · Excel</h3>
+
+            <p>
+                Oluşturduğunuz planları farklı
+                dosya biçimlerinde kullanın.
+            </p>
+
+            <span class="card-action muted-action">
+                Plan ekranlarından erişilebilir
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+            <section
+                id="curriculum"
+                class="page"
+            >
+
+                <div class="page-header">
+                    <h2>Müfredat Asistanı</h2>
+
+                    <p>
+                        Yüklenen müfredat hakkında
+                        doğal dilde soru sorun.
+                    </p>
+                </div>
+
+
+                <div class="form-card">
+
+    <h3>Müfredat Yükle</h3>
+
+    <p style="margin-bottom: 16px; color: #697386;">
+        PDF formatındaki öğretim programını yükleyip
+        EduGuide AI için indeksleyebilirsiniz.
+    </p>
+
+    <label for="curriculum-file">
+        PDF Dosyası
+    </label>
+
+    <input
+        id="curriculum-file"
+        type="file"
+        accept=".pdf,application/pdf"
+    >
+
+    <button id="upload-curriculum-btn">
+        PDF Yükle
+    </button>
+
+    <button
+        id="index-curriculum-btn"
+        style="margin-left: 8px;"
+        disabled
+    >
+        Müfredatı İndeksle
+    </button>
+
+</div>
+
+<div
+    id="curriculum-upload-result"
+    class="result-card hidden"
+></div>
+
+                <div class="form-card">
+
+                    <label for="curriculum-query">
+                        Sorunuz
+                    </label>
+
+                    <textarea
+                        id="curriculum-query"
+                        placeholder="Örneğin: 5. sınıfta algoritma kazanımları nelerdir?"
+                    ></textarea>
+
+                    <button id="ask-curriculum-btn">
+                        Yanıtla
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="curriculum-result"
+                    class="result-card hidden"
+                ></div>
+
+            </section>
+
+
+            <section
+                id="question"
+                class="page"
+            >
+
+                <div class="page-header">
+                    <h2>Çoktan Seçmeli Soru Oluştur</h2>
+
+                    <p>
+                        Müfredat kazanımlarına göre
+                        soru oluşturun.
+                    </p>
+                </div>
+
+
+                <div class="form-card">
+
+                    <label for="question-query">
+                        Konu
+                    </label>
+
+                    <input
+                        id="question-query"
+                        type="text"
+                        placeholder="5. sınıf algoritma"
+                    >
+
+
+                    <label for="question-count">
+                        Soru Sayısı
+                    </label>
+
+                    <input
+                        id="question-count"
+                        type="number"
+                        value="2"
+                        min="1"
+                        max="10"
+                    >
+
+
+                    <button id="generate-question-btn">
+                        Soruları Oluştur
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="question-result"
+                    class="result-card hidden"
+                ></div>
+
+            </section>
+
+
+            <section
+                id="true-false"
+                class="page"
+            >
+
+                <div class="page-header">
+                    <h2>Doğru / Yanlış Soruları</h2>
+
+                    <p>
+                        Kazanımlara dayalı
+                        doğru / yanlış soruları oluşturun.
+                    </p>
+                </div>
+
+
+                <div class="form-card">
+
+                    <label for="true-false-query">
+                        Konu
+                    </label>
+
+                    <input
+                        id="true-false-query"
+                        type="text"
+                        placeholder="5. sınıf algoritma"
+                    >
+
+
+                    <label for="true-false-count">
+                        Soru Sayısı
+                    </label>
+
+                    <input
+                        id="true-false-count"
+                        type="number"
+                        value="2"
+                        min="1"
+                        max="10"
+                    >
+
+
+                    <button id="generate-true-false-btn">
+                        Soruları Oluştur
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="true-false-result"
+                    class="result-card hidden"
+                ></div>
+
+            </section>
+
+
+            <section
+                id="lesson-plan"
+                class="page"
+            >
+
+                <div class="page-header">
+                    <h2>Ders Planı Oluştur</h2>
+
+                    <p>
+                        Müfredat kazanımlarına göre
+                        haftalık ders planı hazırlayın.
+                    </p>
+                </div>
+
+
+                <div class="form-card">
+
+                    <label for="lesson-query">
+                        Konu
+                    </label>
+
+                    <input
+                        id="lesson-query"
+                        type="text"
+                        placeholder="5. sınıf algoritma"
+                    >
+
+
+                    <label for="lesson-week-count">
+                        Hafta Sayısı
+                    </label>
+
+                    <input
+                        id="lesson-week-count"
+                        type="number"
+                        value="4"
+                        min="1"
+                        max="36"
+                    >
+
+
+                    <button id="generate-lesson-plan-btn">
+                        Ders Planı Oluştur
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="lesson-plan-result"
+                    class="result-card hidden"
+                ></div>
+
+
+                <div
+                    id="lesson-plan-downloads"
+                    class="download-actions hidden"
+                >
+
+                    <button id="lesson-word-btn">
+                        Word
+                    </button>
+
+                    <button id="lesson-pdf-btn">
+                        PDF
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <section
+                id="adapted-plan"
+                class="page"
+            >
+
+                <div class="page-header">
+                    <h2>Uyarlanmış Ders Planı</h2>
+
+                    <p>
+                        Öğretmenin gözlemlediği
+                        eğitimsel destek ihtiyacına göre
+                        ders planını uyarlayın.
+                    </p>
+                </div>
+
+
+                <div class="form-card">
+
+                    <label for="adapted-query">
+                        Konu
+                    </label>
+
+                    <input
+                        id="adapted-query"
+                        type="text"
+                        placeholder="5. sınıf algoritma"
+                    >
+
+
+                    <label for="support-need">
+                        Eğitimsel Destek İhtiyacı
+                    </label>
+
+                    <textarea
+                        id="support-need"
+                        placeholder="Örneğin: Uzun yönergeleri takip etmekte zorlanıyor. Kısa ve aşamalı yönergeler ile görsel destekten yararlanıyor."
+                    ></textarea>
+
+
+                    <label for="adapted-week-count">
+                        Hafta Sayısı
+                    </label>
+
+                    <input
+                        id="adapted-week-count"
+                        type="number"
+                        value="4"
+                        min="1"
+                        max="36"
+                    >
+
+
+                    <button id="generate-adapted-plan-btn">
+                        Uyarlanmış Plan Oluştur
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="adapted-plan-result"
+                    class="result-card hidden"
+                ></div>
+
+
+                <div
+                    id="adapted-plan-downloads"
+                    class="download-actions hidden"
+                >
+
+                    <button id="adapted-word-btn">
+                        Word
+                    </button>
+
+                    <button id="adapted-pdf-btn">
+                        PDF
+                    </button>
+
+                    <button id="adapted-excel-btn">
+                        Excel
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="/frontend/app.js"></script>
+
+</body>
+</html>
