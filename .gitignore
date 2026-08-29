@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment / secrets
+.env
+.env.*
+
+# IDE
+.vscode/
+
+# Database
+data/eduguide.db
+
+# Generated exports
+data/exports/
+
+# Uploaded documents
+data/documents/
+
+# OS files
+.DS_Store
+Thumbs.db
