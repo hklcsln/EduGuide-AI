@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pymupdf
+sentence-transformers
+numpy
+foundry-local-sdk-winml
+python-multipart
+python-docx
+reportlab
+openpyxl
